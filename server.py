@@ -132,7 +132,7 @@ async def paint(prompt: str, model: str = "", aspect_ratio: str = "3:4", resolut
     if resolution:
         body["resolution"] = resolution
     if reference_urls:
-        body["input_references"] = reference_urls
+        body["input_references"] = [{"type": "image_url", "image_url": {"url": u}} for u in reference_urls]
     async with httpx.AsyncClient(timeout=300) as client:
         r = await client.post(f"{API}/images", headers=_headers(), json=body)
     if r.status_code >= 400:
